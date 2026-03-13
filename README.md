@@ -1,5 +1,3 @@
-# Teste Técnico - IBGE Municípios
-
 Script em Python que:
 
 - lê um input.csv com municípios
