@@ -1,0 +1,48 @@
+Principais decisões técnicas da solução:
+
+Uso da API do IBGE
+
+Todos os municípios são carregados uma única vez usando a API pública de localidades do IBGE. Isso evita múltiplas requisições e melhora a performance.
+
+Tratamento de erros da API
+
+O código possui tratamento de exceções para evitar falhas caso algum registro venha incompleto ou a API retorne erro.
+
+Matching aproximado de municípios
+
+Foi utilizada a biblioteca RapidFuzz para realizar correspondência aproximada entre os municípios do arquivo de entrada e os municípios da base do IBGE.
+Isso permite corrigir erros de digitação como:
+
+Curitba → Curitiba
+
+Belo Horzionte → Belo Horizonte
+
+Santoo Andre → Santo André
+
+Normalização de strings
+
+A biblioteca Unidecode foi utilizada para remover acentos e padronizar comparações entre strings.
+
+Estrutura de dados em memória
+
+Os municípios do IBGE são armazenados em um dicionário em memória para permitir busca rápida e eficiente.
+
+Cálculo das estatísticas
+
+Após gerar o resultado.csv, o programa calcula:
+
+total de municípios processados
+
+total com status OK
+
+total não encontrados
+
+total com erro de API
+
+soma da população dos municípios válidos
+
+média de população por região
+
+Envio para API de correção
+
+As estatísticas são enviadas para a Edge Function utilizando autenticação com Bearer Token (ACCESS_TOKEN) conforme solicitado no enunciado.
